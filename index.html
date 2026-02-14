@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  background: linear-gradient(135deg, #ff9ecf, #ffd6e8);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 1.5s ease-in;
+}
+
+h1 {
+  animation: pop 1s ease-in-out infinite alternate;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  margin: 15px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+}
+
+#message {
+  margin-top: 20px;
+  color: red;
+  font-size: 18px;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Kamu Sayang Nggak Sama Aku? 🥺💖</h1>
+<h1>Kamu Kangen Nggak Sama Aku? 🥺</h1>
+
+<button id="yes" onclick="goLove()">Iyalahhh masa engga 💘</button>
+<button id="no" onmouseover="runAway()">Gak blass</button>
+
+<p id="message"></p>
+
+<script>
+function goLove() {
+  window.location.href = "love.html";
+}
+
+function runAway() {
+  const button = document.getElementById("no");
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  button.style.left = x + "px";
+  button.style.top = y + "px";
+
+  document.getElementById("message").innerText =
+    "Apaaa, Gak blasss???? 🥺";
+}
+</script>
+
+</body>
+</html>
